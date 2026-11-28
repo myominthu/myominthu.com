@@ -27,6 +27,8 @@ const nextConfig = {
       { source: "/services", destination: "/#services", permanent: true },
       { source: "/barcamp2026", destination: "/varcamp2026", permanent: false },
       { source: "/varcamp", destination: "/varcamp2026", permanent: false },
+      { source: "/quiz", destination: "/cyberquiz", permanent: false },
+      { source: "/cybersecurity-quiz", destination: "/cyberquiz", permanent: false },
     ];
   },
 };

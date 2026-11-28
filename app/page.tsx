@@ -85,6 +85,7 @@ const nav = [
   { href: "#education", label: "Education" },
   { href: "#contact", label: "Contact" },
   { href: "/varcamp2026", label: "VarCamp 2026" },
+  { href: "/cyberquiz", label: "Cyber Quiz" },
 ];
 
 const jsonLd = {

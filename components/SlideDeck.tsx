@@ -85,7 +85,7 @@ function usePortraitPhone() {
   return v;
 }
 
-export default function SlideDeck({ slides }: { slides: VarcampSlide[] }) {
+export default function SlideDeck({ slides, label = "VarCamp 2026" }: { slides: VarcampSlide[]; label?: string }) {
   const phone = usePortraitPhone();
   if (phone) {
     return (
@@ -94,17 +94,17 @@ export default function SlideDeck({ slides }: { slides: VarcampSlide[] }) {
           <a href="/" className="vc-home">
             ← Myo Min Thu <span>@ DJ</span>
           </a>
-          <p className="vc-event">VarCamp 2026</p>
+          <p className="vc-event">{label}</p>
         </header>
         <SlideList slides={slides} />
         <p className="vc-hint">Turn your phone sideways to present one slide at a time.</p>
       </div>
     );
   }
-  return <Presenter slides={slides} />;
+  return <Presenter slides={slides} label={label} />;
 }
 
-function Presenter({ slides }: { slides: VarcampSlide[] }) {
+function Presenter({ slides, label }: { slides: VarcampSlide[]; label: string }) {
   const stageRef = useRef<HTMLDivElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const scale = useScale(stageRef);
@@ -170,7 +170,7 @@ function Presenter({ slides }: { slides: VarcampSlide[] }) {
         <a href="/" className="vc-home">
           ← Myo Min Thu <span>@ DJ</span>
         </a>
-        <p className="vc-event">VarCamp 2026</p>
+        <p className="vc-event">{label}</p>
         <div className="vc-tools">
           <button onClick={() => setGrid(true)} aria-label="Show all slides" title="All slides (G)">
             <Grid3x3 size={20} aria-hidden="true" />
